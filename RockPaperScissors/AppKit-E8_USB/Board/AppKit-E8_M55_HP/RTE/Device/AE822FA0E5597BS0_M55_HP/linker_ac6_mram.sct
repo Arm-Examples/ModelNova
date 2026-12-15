@@ -101,8 +101,7 @@ LR_ROM __ROM_BASE NOCOMPRESS __ROM_SIZE  {    ; load region size_region
   /*--------------------------------------------------------------------------*/
   /* Combined SRAM - ALL LARGE & GENERAL DATA */
   /*--------------------------------------------------------------------------*/
-  RW_SRAM APP_SRAM_BASE APP_SRAM_SIZE
-  {
+  RW_SRAM APP_SRAM_BASE APP_SRAM_SIZE {
     /* ExecuTorch large buffers */
     * (.bss.input_data_sec)
     * (.bss.activation_buf_sram)

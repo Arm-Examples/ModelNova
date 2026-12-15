@@ -16,8 +16,8 @@ To run this example:
   the SDS Utilities.
 - Install ExecuTorch pack v1.5.1 or later with:
     - `cpackget add PyTorch::ExecuTorch@1.5.1`
-- Install Alif Ensemble CMSIS DFP pack v2.2.1 or later with:
-    - `cpackget add AlifSemiconductor::Ensemble@2.2.1`
+- Install Alif Ensemble CMSIS DFP pack v2.3.0 or later with:
+    - `cpackget add AlifSemiconductor::Ensemble@2.3.0`
 
 ## Alif AppKit-E8-AIML
 
