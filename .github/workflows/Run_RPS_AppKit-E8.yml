@@ -55,6 +55,32 @@ jobs:
           name: RPS_AppKit-E8-U85_HIL
           path: ./RockPaperScissors/AppKit-E8_USB/out
 
+      - name: Install CMSIS packs (flash algorithm)
+        working-directory: ./RockPaperScissors/AppKit-E8_USB/out
+        run: |
+          # Extract the required pack(s) from the run manifest
+          board_pack=$(awk '$1 == "board-pack:" { print $2 }' ./*.cbuild-run.yml)
+          device_pack=$(awk '$1 == "device-pack:" { print $2 }' ./*.cbuild-run.yml)
+
+          pack=()
+          if [[ -n "$board_pack" ]]; then
+            pack+=("$board_pack")
+          fi
+          if [[ -n "$device_pack" && "$device_pack" != "$board_pack" ]]; then
+            pack+=("$device_pack")
+          fi
+
+          if (( ${#pack[@]} == 0 )); then
+            echo "::error::No board or device pack found in the run manifest"
+            exit 1
+          fi
+
+          # Initialize/Update pack index
+          cpackget init https://www.keil.com/pack/index.pidx
+
+          # Install required pack(s)
+          cpackget add --agree-embedded-license "${pack[@]}"
+
       - name: Flash using pyOCD
         working-directory: ./RockPaperScissors/AppKit-E8_USB/out
         run: |
